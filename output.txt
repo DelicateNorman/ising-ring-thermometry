@@ -1,0 +1,20 @@
+central value [0.6962880782353209966182325922 +/- 3.60e-29]
+Hessian boxes 4096
+rho [0.62170616506577 +/- 4.44e-15]
+B [0.17436975701540 +/- 2.26e-15]
+D [-0.36822107575937 +/- 2.77e-15]
+h [0.17113767895674 +/- 3.22e-15]
+J [0.90813797547824 +/- 5.00e-15]
+global leaves 139145 [('centered', 82338), ('corner', 37), ('direct', 50410), ('local', 311), ('transpose', 6049)]
+uniform 3 [0.568611474052 +/- 1.04e-13] leaves [264, 8, 1]
+uniform 4 [0.608549652391 +/- 9.31e-14] leaves [388, 10, 1]
+uniform 5 [0.636024485971 +/- 2.58e-13] leaves [508, 10, 1]
+uniform 6 [0.654947987885 +/- 4.38e-13] leaves [668, 14, 1]
+uniform 7 [0.668031451590 +/- 2.36e-14] leaves [863, 17, 1]
+uniform 8 [0.677092141372 +/- 2.70e-13] leaves [1046, 19, 66]
+uniform 9 [0.683356316384 +/- 2.14e-13] leaves [1218, 22, 1]
+uniform 10 [0.687664794514 +/- 6.58e-15] leaves [1405, 23, 122]
+uniform 11 [0.690603522574 +/- 4.18e-13] leaves [1649, 23, 4]
+64 singular-norm comparisons
+36 spin enumerations, all three multiplicity tables
+41 bad inputs rejected

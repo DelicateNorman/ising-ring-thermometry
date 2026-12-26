@@ -1,0 +1,406 @@
+\documentclass[11pt]{article}
+\usepackage{graphicx}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1in,headheight=16pt]{geometry}
+\usepackage{amsmath,amsthm,newtxtext,newtxmath}
+\renewcommand{\sfdefault}{cmss}
+\usepackage{xcolor,fancyhdr,microtype,booktabs}
+\definecolor{ink}{HTML}{16304A}\definecolor{green}{HTML}{00685E}
+\usepackage[colorlinks,urlcolor=green,linkcolor=green,citecolor=green,
+pdftitle={Optimal thermometry on an Ising ring},pdfauthor={Xinglang Zhang and Zhiqing Cui}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\fontfamily{cmss}\selectfont\small\color{green}STATISTICAL PHYSICS \quad / \quad SPIN THERMOMETRY}
+\fancyhead[R]{\fontfamily{cmss}\selectfont\small\color{ink}Zhang and Cui \quad / \quad 26 December 2026}
+\fancyfoot[R]{\fontfamily{cmss}\selectfont\color{green}\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{.52em}\raggedbottom
+\newcommand{\page}[1]{\clearpage{\LARGE\bfseries\color{ink}#1\par}\medskip}
+\newcommand{\subt}[1]{\par\medskip{\large\bfseries\color{green}#1\par}}
+\newcommand{\R}{\mathbb R}\newcommand{\E}{\mathbb E}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ee}{\mathrm e}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\tr}{tr}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\CP}{\mathcal C}
+\newcommand{\Hm}{\mathcal U}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\M}{\mathsf M}
+\newcommand{\Ans}{\Psi}
+\begin{document}
+{\Huge\bfseries\color{ink}Optimal thermometry on an Ising ring\par}
+\medskip
+{\large Xinglang Zhang (Independent Researcher) and Zhiqing Cui (HKUST)}
+\par Equal contributions. Research note for review, 26 December 2026.
+
+\subt{Can varying fields or couplings improve a finite probe?}
+Use $n\ge3$ spins $\sigma_i\in\{-1,1\}$ with $\sigma_{n+1}=\sigma_1$. The Hamiltonian and heat capacity at inverse temperature one, in units with $k_B=1$, are
+\[
+ H=-\sum_i(h_i\sigma_i+J_i\sigma_i\sigma_{i+1}),\qquad
+ C=\Var(H),\qquad \PP(\sigma)=\ee^{-H(\sigma)}/Z.
+\]
+The fields and bonds are arbitrary finite real numbers. Let $\CP_n$ be the supremum of $C$ and $\Hm_n$ the same supremum with constant $h_i=h$, $J_i=J$. We ask whether
+\[
+ \boxed{\CP_n=\Hm_n\qquad\text{for every integer } n\ge3.}
+\]
+Abiuso et al.\ [1] reported numerical optimization favoring homogeneous parameters. Here we give an exact comparison for all sufficiently large $n$, with no common bound on fields or couplings. The proof uses an interval certificate in three variables. It leaves the statement at all finite sizes open.
+
+\begin{center}
+\includegraphics[width=.99\linewidth]{rings.png}
+\end{center}
+The limiting heat capacity per spin is $0.69628807823532\ldots$ The approach is eventually from above, even though the small rings in the left panel approach this value from below.
+
+\page{1 \quad Results and motivation}
+At fixed temperature, the Fisher information on inverse temperature in a sample of the spins is the energy variance. Thus maximizing $C$ at inverse temperature one optimizes local thermometry. This can also be viewed as maximizing the variance of the information $-\log\PP(\sigma)$ in the equilibrium distribution.
+
+General dimension bounds [2] permit a heat capacity of order $n^2$. Two-spin interactions can already realize this scaling on appropriate graphs [1]. The more recent study [3] considers locality in the number of spins entering each term. We ask about nearest neighbors on the cycle, including strong coupling limits, arbitrary signs, and inhomogeneity. Our starting point is the numerical observation after Eq.\ (25) in [1]. A linear scale alone would leave open the exact cost or benefit of varying the parameters along a ring.
+
+\subt{Theorem proposed here}
+There is an $n_0$ such that for $n\ge n_0$ the supremum $\CP_n$ is attained by constant fields and bonds. Up to spin flips the maximizing parameters are unique and converge to
+\[
+ h_*=0.17113767895\ldots,\qquad J_*=0.90813797547\ldots
+\]
+A spin flip at any site merely relabels its two states, changing the sign of its field and its two incident couplings. Moreover there are explicit constants $M,\rho_*,B_*,D_*$ defined below with
+\[
+ 0.69628807823532099661823259223597
+ < M <
+ 0.69628807823532099661823259223599,
+\]
+\[
+ \CP_n=n M+\rho_*^n\{n^2 B_*^2+n(D_*-2M)\}
+              +O(n^6\rho_*^{2n}) . \tag{1}
+\]
+Here $\rho_*\simeq0.621706$ and $B_*\simeq0.174370$.
+
+\subt{Proof plan}
+We replace a periodic product by a sum of local norm curvatures and a loop correction. A single isolated maximum for each local term forces candidate optimal probes into a regime where the loop correction preserves strict concavity. A separate counting argument treats near-deterministic rings, including frustrated ones. No effective bound for $n_0$ is claimed.
+
+\page{2 \quad Placing a distribution on each edge}
+For $s,t\in\{-1,1\}$ let $T_i(s,t)=\exp(h_i s+J_i st)$. The product has positive entries. Starting with a positive right Perron vector for $T_1\cdots T_n$ at site 1 and propagating backwards gives positive vectors $u_i$ and scalars $a_i$ such that
+\[
+ T_i u_{i+1}=a_i u_i,\qquad
+ K_i(s,t)=\frac{T_i(s,t)u_{i+1}(t)}{a_i u_i(s)}
+\]
+is stochastic, with indices taken cyclically. Let $r_1$ be the invariant row distribution for $K_1\cdots K_n$ and put $r_{i+1}=r_i K_i$. Define
+\[
+ P_i(s,t)=r_i(s)K_i(s,t),\qquad
+ W_i(s,t)=\frac{P_i(s,t)}{\sqrt{r_i(s)r_{i+1}(t)}}.
+\]
+These are edge distributions on the periodically continued chain. The actual two-site marginals of the finite ring may differ. The weight of any closed path under the $W_i$ equals its product under the $K_i$, proportional to its original Boltzmann weight.
+
+\subt{A norm with equality at the working temperature}
+For a single positive probability table $P$ with margins $r,c$, write $W=P/\sqrt{rc}$ entrywise. It maps $\sqrt c$ to $\sqrt r$ and its transpose maps $\sqrt r$ to $\sqrt c$. Its operator norm on Euclidean space is 1 by Cauchy--Schwarz for the joint law $P$. With
+\[
+ \rho=\det W,\qquad A(t)=W^{\circ t},\qquad
+ g(t)=\log\norm{A(t)}_2,\qquad F(P)=g''(1),
+\]
+the power acts separately on each entry. Strict positivity gives $|\rho|<1$ and a simple top singular value. In particular $g$ is smooth near 1.
+
+Let $L(t)$ be the log Perron eigenvalue of $A_1(t)\cdots A_n(t)$. Then
+\[
+ L(t)\le\sum_i g_i(t),\quad L(1)=\sum_i g_i(1)=0,\quad
+ L'(1)=\sum_i g_i'(1),\quad L''(1)\le\sum_i F(P_i). \tag{2}
+\]
+The first bound follows by submultiplicativity. At $t=1$ the successive singular vectors match, so equality holds. The derivative conclusions follow by contact.
+
+\page{3 \quad Curvature for a single table}
+Let $X,Y$ denote the two standardized indicators of state 1 in the row and column, respectively, numbering both states by 0 and 1. Each has mean zero and variance one. Write
+\[
+ \rho=\E[XY]=\det W,\quad f=\log W,\quad
+ \M=\begin{pmatrix}1&-\rho\\-\rho&1\end{pmatrix},\qquad
+ v=\binom{\E[X f]}{\E[Y f]} .
+\]
+The identity for $\rho$ follows by expanding the covariance. Use normalized left and right vectors proportional to $\sqrt r(1+\delta a X)$ and $\sqrt c(1+\delta b Y)$ to compute the norm at $t=1+\delta$. The numerator of their bilinear expression before normalization is
+$\E[(1+\delta a X)(1+\delta b Y)\exp(\delta f)]$.
+The denominator is $\sqrt{(1+\delta^2a^2)(1+\delta^2b^2)}$. The maximizing vectors vary smoothly by simplicity, hence these coordinates suffice with bounded $a,b$. Maximizing the second-order logarithmic coefficient gives
+\[
+ g'(1)=\E f,\qquad
+ F(P)=\Var(f)+\max_{z\in\R^2}(2z^Tv-z^T\M z)
+     =\Var(f)+v^T\M^{-1}v. \tag{3}
+\]
+In particular $F\ge0$. Write $V(P)=\Var(\log P)$, likewise for one margin. Let $D_1,D_2$ be the covariances of $X,Y$ with the conditional entropies of column given row, and row given column, respectively. For example
+\[
+ D_1=\sqrt{r_0r_1}\,[H(P(\cdot\mid 1))-H(P(\cdot\mid 0))],
+\]
+where $H$ here denotes Shannon entropy. With $U=(\E[X\log r],\E[Y\log c])^T$ and $D=(D_1,D_2)^T$, conditioning gives $v=\M U/2-D$. Also
+\[
+ \Var(f)=V(P)-3\norm U^2/4+\rho U_1 U_2/2+U^T D .
+\]
+Using $U_1^2=V(r)$ and $U_2^2=V(c)$ yields the form used for verification,
+\[
+ F(P)=V(P)-\frac{V(r)+V(c)}2+
+         \frac{D_1^2+D_2^2+2\rho D_1D_2}{1-\rho^2}. \tag{4}
+\]
+\page{4 \quad The global maximum of the edge term}
+Row and column permutations and transposition preserve $F$. Put a largest entry first and write
+\[
+ P=\frac1T\begin{pmatrix}1&b\\c&d\end{pmatrix},\qquad
+ T=1+b+c+d,\qquad 0<c\le b\le1,\quad 0<d\le1 .
+\]
+In these coordinates define
+\[
+ L=1+b,\quad r=c+d,\quad R=1+c,\quad s=b+d,\quad
+ e=bc+bd+cd+bcd,\quad \delta=d-bc .
+\]
+Then $\rho=\delta/\sqrt{LrRs}$ and $1-\rho^2=T e/(LrRs)$. With $\phi(x)=x\log x$ and $\phi(0)=0$, put
+\begin{align*}
+ U&=L\,[\phi(r)-\phi(c)-\phi(d)]-r\,[\phi(L)-\phi(b)],\\
+ V&=R\,[\phi(s)-\phi(b)-\phi(d)]-s\,[\phi(R)-\phi(c)].
+\end{align*}
+These letters denote scalars for the remainder of the local calculation. The final term in (4) is
+\[
+ \frac{U^2 R s+V^2 L r+2\delta U V}{T^3 e} .                 \tag{5}
+\]
+Indeed $D_1=U/(T\sqrt{Lr})$ and $D_2=V/(T\sqrt{Rs})$.
+
+\subt{Certified conclusion}
+Up to the permutations, $F$ has a unique maximum $M$ at $P_*$ with
+\[
+ b=c=0.05453914431401286\ldots,\qquad
+ d=0.11246409320967729\ldots
+\]
+where the printed values are approximate. On a fixed cube about this point the Hessian in $b,c,d$ is bounded above by $-I$. Away from any neighborhood of these finitely many copies of $P_*$, the supremum of $F$ is strictly lower. Sections 5--7 give the proof, including the interval arithmetic steps.
+
+The matrix $W_*$ built from $P_*$ is symmetric. Using $+$ as its first index and $-$ as its second, it realizes homogeneous parameters
+\[
+ h_*=\tfrac12\log(W_{++}/W_{--}),\qquad
+ J_*=\tfrac14\log(W_{++} W_{--}/W_{+-}^2).
+\]
+The same identification applies to any positive symmetric table, by splitting fields equally between the two incident edges.
+
+\page{5 \quad Near a distribution on two cells}
+Take $\eta=2^{-18}$. Suppose the second largest of $b,c,d$ is at most $\eta$. We show $F<0.61$ throughout this region. For $V(P)$ first keep the two largest cells and renormalize. With $y$ their log ratio the resulting variance is
+$y^2/(4\cosh^2(y/2))\le1/2$, since $\cosh(y/2)\ge1+y^2/8$. For the four-cell comparison use the logs of unnormalized entries. Including the two small cells increases the second moment by at most $2\eta\log^2\eta$. The magnitude of the mean can decrease only by dilution, by a factor at worst $1/(1+2\eta)$. The original mean has magnitude at most 1 since $|x\log x|\le1$ here. Thus
+\[
+ V(P)\le1/2+2\eta\log^2\eta+4\eta .
+\]
+For binary entropy, $H(x)\le x(1-\log x)$, giving both $H(x)^2\le2x$ and $H(x)^2\le4x^{3/2}$ by maximizing $x^a(1-\log x)^2$ for $a=1,1/2$.
+
+\subt{Two cells in one row}
+If $b$ is largest among $b,c,d$, then $r\le2\eta$, $s\le 2b$, $e\ge br$, and $1-\rho^2\ge 1/(2(1+\eta))$. We have $D_1^2\le2\eta$ by the small row mass and
+\[
+ D_2^2\le s\max\{H(c/R)^2,H(d/s)^2\}\le 6\eta .
+\]
+The correction in (4) is at most $2(D_1^2+D_2^2)/(1-\rho^2)$.
+
+\subt{Two cells on a diagonal}
+If $d$ is largest, $b,c\le\eta$ and $e\ge d(b+c)$. Now
+\[
+ \frac{D_1^2}{1-\rho^2}\le
+ \frac{L^2r^2Rs}{T^3 e}\max\{H(b/L)^2,H(c/r)^2\}
+ \le 8(1+\eta)^5\sqrt{2\eta}.
+\]
+Indeed $L,R,r\le1+\eta$, $s\le2d$, and the maximum is at most $4[(1+\eta)(b+c)/r]^{3/2}$. Interchanging $b,c$ bounds $D_2$ in the same way. The full correction is less than $0.09$. This proves the desired bound in both cases.
+
+\page{6 \quad Exhaustion of the rest of the cube}
+The supplied \texttt{global\_box.py} evaluates (4)--(5) in Arb balls. Let
+\[
+ x_0=2^{-30}(58560960,58560960,120757401),\qquad
+ Q=\{x:\norm{x-x_0}_\infty\le 2^{-13}\}.
+\]
+The code bisects closed boxes covering $[0,1]^3$. Splits are on dyadics checked to have at most 30 fractional bits. Rounding in the choice of split direction has no bearing on coverage. Each leaf is discharged by one of five tests.
+\begin{center}
+\begin{tabular}{lr}
+\toprule
+Reason & Leaves\\\midrule
+$c>b$ everywhere & 6,049\\
+Two small cells as in Section 5 & 37\\
+Inside $Q$ & 311\\
+Direct interval upper bound & 50,410\\
+Centered interval upper bound & 82,338\\\midrule
+Total & 139,145\\\bottomrule
+\end{tabular}
+\end{center}
+Both upper bounds must be below $0.6962880782353$. The direct calculation evaluates (5) and the three variances. For a list of entries $u_j$ with sum $T$ write
+\[
+ m=\sum_j\phi(u_j)/T,\qquad v=\sum_j u_j\log^2 u_j/T-m^2 .
+\]
+For an interval touching zero use monotonicity of $\phi(x),x\log^2 x$ on $[0,1/8]$ or bounds $[-1/2,2]$, $[0,1]$ on $[0,2]$. Any inconclusive box is subdivided.
+
+For a centered test all entries are positive. At the midpoint evaluate the value directly, then add the sum of half-widths times upper bounds on the absolute partial derivatives on the entire box. For one list the contribution of $T\partial v/\partial u_j$ is
+\[
+ (\log u_j-m)^2+2(\log u_j-m)-v.
+\]
+The code differentiates (5) by the quotient rule. The last numerator in that implementation differentiates $U^2Rs+V^2Lr+2\delta UV$ including both terms from moving margins. The mean value estimate requires no convexity assumption.
+
+\page{7 \quad Strict concavity in the remaining box}
+The script \texttt{local.py} partitions $Q$ into $16^3=4096$ closed cubes. On each, a separate implementation of (4)--(5) evaluates degree-two Taylor series on the three coordinate directions and on each pair sum. Twice each quadratic coefficient gives the corresponding second directional derivative. Subtracting the two coordinate coefficients from a pair coefficient gives the mixed entry. Every box passes
+\[
+ (\nabla^2 F)_{ii}+\sum_{j\ne i}|(\nabla^2 F)_{ij}|<-1,\qquad 1\le i\le3 .
+\]
+This proves the stated Hessian inequality by symmetry and diagonal dominance.
+
+\subt{Locating the maximizer}
+Take the following decimal center $x$ with $b=c$,
+\begin{align*}
+ b&=0.05453914431401286994677986230433462495,\\
+ d&=0.11246409320967729154429200660188866828 .
+\end{align*}
+The same script verifies $x$ lies within half the radius of $Q$, its three first derivatives have absolute values below $10^{-30}$, and its value exceeds the cutoff in Section 6. Hence all global maximizers are in $Q$ after relabeling. They exist by compactness of $Q$ and continuity there. For $y\in Q$,
+\[
+ F(y)\le F(x)+\nabla F(x)^T(y-x)-\tfrac12\norm{y-x}^2 .
+\]
+Thus the maximizer is interior, unique in this box and within $4\cdot10^{-30}$ of $x$. The symmetry of $Q$ and $F$ under $b,c$ exchange implies $b=c$. The loss in using $x$ is less than $10^{-58}$, giving the interval for $M$ in Section 1. This proves all claims of Section 4, including a uniform gap outside each neighborhood by compactness within $Q$ and the fixed cutoff outside it.
+
+\subt{A direct consequence for open paths}
+An open path has a Markov factorization at inverse temperature one. Its law equals the product of the $W_i$ times the square roots of the two endpoint probabilities. Apply the norm bound (2) to this scalar expression with the endpoint vectors raised entrywise to power $t$. Each endpoint log norm contributes half a binary variance, at most $1/4$. Thus $C\le(n-1)M+1/2$ on any open path. A stationary path generated by $P_*$ gives $(n-1)M+O(1)$ by the simple leading eigenvalue and spectral gap of its symmetric transfer matrix near $t=1$.
+\page{8 \quad The loop correction}
+For the ring set $q=\prod_i\rho_i$. The trace of the periodic product gives the partition function up to an exponential of a linear function of $t$. Therefore the heat capacity is
+\[
+ C=\left.\frac{\dd^2}{\dd t^2}
+     \log\tr(A_1(t)\cdots A_n(t))\right|_{t=1}.
+\]
+If $q=0$ some rank-one factor remains rank one for every $t$. The trace then equals the Perron root and $C\le\sum_i F(P_i)$. If $q\ne0$, define
+\[
+ d_i(t)=\log|\det A_i(t)|,\qquad
+ B_i=d_i'(1)-2g_i'(1),\qquad D_i=d_i''(1).
+\]
+The $D_i$ in the remaining sections denote these second derivatives. The ratio of the other eigenvalue to the Perron root has sign $\operatorname{sgn}(q)$ and log absolute value $\sum_i d_i(t)-2L(t)$ near one. Its value at one is $q$. Differentiating the log trace and using (2) gives
+\begin{align}
+ C&=\frac{1-q}{1+q}L''(1)+
+      \frac q{1+q}\sum_i D_i+\frac q{(1+q)^2}\left(\sum_i B_i\right)^2\notag\\
+ &\le \frac{1-q}{1+q}\sum_i F(P_i)+
+      \frac q{1+q}\sum_i D_i+\frac q{(1+q)^2}\left(\sum_i B_i\right)^2
+       =:\Ans(P_1,\ldots,P_n).                                       \tag{6}
+\end{align}
+Equality holds for identical symmetric tables because the Perron eigenvalue of each positive symmetric matrix is its norm. For $q=0$ put $\Ans=\sum_i F(P_i)$.
+
+\subt{Uniform estimates}
+For each nonsingular $W_i$, write $a>b>0$ for the larger and smaller of its diagonal and antidiagonal products. Both are at most one. Setting $z=b/a$ gives
+\[
+ d_i'(1)=\log a-\frac{z\log z}{1-z},\qquad
+ D_i=-\frac{z\log^2 z}{(1-z)^2}.
+\]
+Thus $|D_i|\le1$ using $2\sinh(u/2)\ge u$ for $u=-\log z$. Since $a\ge|\rho_i|$, $|d_i'(1)|\le-\log|\rho_i|+1$. Also $-g_i'(1)$ is the average of the two conditional entropies, at most $\log2$. These facts give $|\sum_i B_i|\le-\log|q|+3n$.
+
+\page{9 \quad Almost deterministic rings}
+The denominator in (6) can be small for rings with negative $q$. We give a separate estimate applying for either sign. Write $\ell=-\log|q|$ when $q\ne0$. If $\ell\ge n^{1/4}$, (6) differs on the upper-bound side from $\sum_i F(P_i)$ by
+\[
+ O\left(\ee^{-\ell}(n+(\ell+3n)^2)\right)=o(1)
+\]
+uniformly. It remains to treat $0<\ell<n^{1/4}$.
+
+\subt{Counting failures}
+Use the stochastic matrices $K_i$ from Section 2. Their determinants have product $q$ by diagonal similarity around the cycle. Each two-state $K_i$ has a preferred permutation, identity if $\det K_i>0$ and exchange otherwise. The two conditional probabilities of a step different from this permutation sum to $1-|\det K_i|=:p_i$. In particular each is at most $p_i$ and $\sum_i p_i\le\ell$.
+
+Start an open walk at either fixed initial state and count the number $k$ of such failures in $n$ steps. Its second moment is at most $\sum p_i+2\sum_{i<j}p_ip_j\le \ell+\ell^2$ by conditioning on the past. For the ring sum over the two initial states, retain only closed walks, and divide by the total closed weight $1+q$. Hence
+\[
+ \E_{\rm ring} k^2\le\frac{2(\ell+\ell^2)}{1-\ee^{-\ell}}\le 2(1+\ell)^2 .
+\]
+This bound handles the case of a very rare closure event.
+
+\subt{Counting states}
+There are at most $2\binom nk\le2n^k$ configurations with $k$ failures, since the initial state and failure locations specify the path. For $Y=-\log\PP(\sigma)$ and $x\ge0$,
+\[
+ \PP\{Y>(k+1)\log(2n)+x\}
+ \le\sum_{j=0}^n\frac{2n^j\ee^{-x}}{(2n)^{j+1}}\le\ee^{-x}.
+\]
+Thus the positive part of the excess has second moment at most 2. We obtain $C=\Var(Y)\le\E Y^2=O((1+\ell)^2\log^2 n)=o(n)$ uniformly in this regime.
+
+\page{10 \quad Exact comparison for all large rings}
+Repeating $P_*$ on all edges gives $n M+o(1)$ by (6) with equality. It suffices to study configurations reaching at least that benchmark. Section 9 and the $q=0$ bound imply
+\[
+ 0\le \sum_i[M-F(P_i)]=o(1)
+\]
+uniformly for these competitors. Consequently every $P_i$ is near a copy of $P_*$, by Section 7. Since the row and column margins there each have a unique majority state, the permutations bringing those states to the first position agree at shared sites. Apply them simultaneously, which leaves the ring heat capacity unchanged. Thus all the relabeled tables lie in the interior of $Q$ and approach $P_*$ uniformly in $i$. In particular after relabeling $q>0$.
+
+\subt{A symmetric maximization with independent variables}
+Take any sufficiently small fixed closed cube about $P_*$ in the ratio coordinates of Section 4, symmetric under $b,c$ exchange and contained in $Q$. In its $n$-fold product the expression $\Ans$ of (6) is defined without requiring compatible margins. On this set every $\rho_i$ lies in a fixed compact subinterval of $(0,1)$ with upper endpoint $r_0<1$. The difference $\Ans-\sum_i F(P_i)$ has Hessian of operator norm $O(n^3 r_0^n)$. Indeed $q$ and each first and second coordinate derivative of $q$ are $O(r_0^n)$ by the log derivative. Each sum in (6) and each of its derivatives to order two is $O(n)$ by smoothness. Thus each entry of the difference Hessian is $O(n^2 r_0^n)$, giving the norm bound by row sums.
+
+For large $n$ this proves strict concavity of $\Ans$ in all $3n$ coordinates. The expression is invariant under permutation of edges and transposition of every table. Averaging all these coordinate permutations gives an identical triple on every edge with $b=c$. Its value is at least the original by concavity, strictly higher unless the original triples already had this form. The averaged triple describes a valid symmetric probability table. Repeating it around the ring attains equality in (6) and is homogeneous by Section 4.
+
+The maximum on this compact product is thus attainable by an actual homogeneous probe. All competitors above the benchmark were covered. Strict concavity implies uniqueness up to site flips, since the closed-path weights determine every field and bond by the coefficients of the distinct spin monomials in $\log\PP$ for $n\ge3$.
+
+\page{11 \quad Approach to the limiting heat capacity}
+Evaluate Section 8 with every table equal to $P_*$. Define $\rho_*,B_*,D_*$ by these common edge values. Now $q=\rho_*^n$. The gradient of $\Ans$ at the repeated maximum of the separate terms has Euclidean norm $O(n^{5/2}\rho_*^n)$. This uses the same differentiation estimates as Section 10, evaluated at that point. On the entire product of small cubes the Hessian of $\Ans$ is bounded above by $-I/2$ for large $n$. By the quadratic upper bound as in Section 7, optimizing further can change the value by at most $O(n^5\rho_*^{2n})$. Expanding the rational factors of (6) at $q=0$ proves (1), with room in the polynomial power.
+
+\subt{The sign of the finite-size term}
+The code evaluates the formulas on the enclosure of $P_*$ from Section 7, giving
+\[
+ 0.62170<\rho_*<0.62171,\quad
+ 0.17436<B_*<0.17438,\quad
+ -0.36823<D_*<-0.36821.
+\]
+In particular the first finite-size correction in (1) eventually has positive sign. For the fixed parameters $(h_*,J_*)$, with no further optimization, the difference from $nM$ is exactly
+\[
+ \frac{n\rho_*^n}{(1+\rho_*^n)^2}
+   \big[n B_*^2+(1+\rho_*^n)(D_*-2M)\big].
+\]
+The bracket is strictly increasing in $n$. Using the intervals displayed here and in Section 1 it is negative at 57 and positive at 58. Hence already a fixed homogeneous probe gives more than $nM$ for every $n\ge58$. The sum of the single-edge maxima would fail as a universal finite-ring upper bound.
+
+\subt{What remains}
+The argument leading to Section 10 needs the edge deficit of each competing table to be sufficiently small. At a fixed finite size the determinant terms can affect this step. Even when the candidate symmetric solution is a strict local maximum, saddles or competing maxima outside its neighborhood must be excluded. The next two sections describe a check for a strict violation.
+\page{12 \quad Checking a proposed counterexample}
+The optional witness mode of \texttt{ring.py} accepts rational positive values $x_i=\exp(-2h_i)$ and $y_i=\exp(-2J_i)$. These are dense in the finite parameter space. A weight of one for an up spin, $x_i$ for a down spin and a factor $y_i$ for a mismatch between sites $i,i+1$ gives the same Gibbs law. Propagate the matrices
+\[
+ \begin{pmatrix}1&y_i^t\\ (x_i y_i)^t&x_i^t\end{pmatrix}
+\]
+with degree-two Taylor arithmetic around $t=1$. Twice the quadratic coefficient of the log trace is $C$. The checker first requires this to exceed a proposed positive rational threshold times $n$.
+
+\subt{Covering all homogeneous parameters}
+Change the sign of all spins if necessary to arrange $h\ge0$. For a configuration with $k$ down spins and $2r$ mismatches the cost relative to all spins up is $2hk+4Jr$. Put $m=\lfloor n/2\rfloor$. In each sector, subtract the least cost. The weight now has the form $x^a y^b$ with $0<x,y\le1$.
+\begin{center}
+\begin{tabular}{llll}
+\toprule
+Sector & $-\log x$ & $-\log y$ & $(a,b)$\\\midrule
+$J\ge0$ & $2h$ & $4J$ & $(k,r)$\\
+$J=-K<0,\ h\ge2K$ & $2(h-2K)$ & $4K$ & $(k,k-r)$\\
+$J=-K<0,\ h\le2K$ & $2h$ & $4K-2h$ & $(k-r,m-r)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For the last row the subtracted cost is $(2h-4K)m$, attained at $k=r=m$. The cases $k=0,n$ have multiplicity one and $r=0$. Otherwise there are
+\[
+ \frac nr\binom{k-1}{r-1}\binom{n-k-1}{r-1}
+\]
+configurations for $1\le r\le\min(k,n-k)$. Indeed mark one beginning of a down run, choose its site and the lengths of the alternating runs by positive compositions, then divide by the number of possible marks.
+
+The sectors include frustrated odd rings, antiferromagnetic interactions and arbitrarily strong fields. Taking closed unit squares also covers their limiting weights by continuity, since some weight is always one.
+
+\page{13 \quad Bounding the homogeneous variance}
+For threshold $C_0$ on total heat capacity, it suffices to verify on a box that for one real $u$ fixed throughout that box,
+\[
+ \sum c\, w[(\log w-u)^2-C_0]<0,\qquad w=x^a y^b, \tag{7}
+\]
+with $c$ the multiplicities of Section 12. The variance minimizes the mean squared deviation, so we can choose $u$ to be the mean log weight at the box center. At $w=0$ the summand is set to zero by continuity.
+
+The first test bounds each weighted summand by checking endpoints and any interior maximum. Its only possible interior maximum occurs at $\log w=u-1-\sqrt{1+C_0}$. The second test, on positive boxes, uses log coordinates for $x,y$. At the arithmetic center of the original box form the value and both first derivatives of the full sum. Their contributions are bounded above using the largest absolute log displacements $d_x,d_y$. For a single term put $z=\log w-u$ at the center and $H=a d_x+b d_y$. Its first log-weight derivative is $cw(z^2+2z-C_0)$ and the second-order remainder is bounded in magnitude by
+\[
+ \tfrac12 c w\ee^H H^2\max_{|\xi-z|\le H}|\xi^2+4\xi+2-C_0|.
+\]
+All checks use balls with outward rounding. Unresolved boxes are bisected or the test fails if its grid precision is exhausted. Failure alone has no implication for the comparison.
+
+\subt{Reference brackets}
+For $n=3,\ldots,11$ the supplied \texttt{benchmarks.json} specifies rational homogeneous examples and slightly higher thresholds. The checker encloses the examples and proves the global homogeneous upper bounds with gaps below $10^{-6}$ per spin. These are example values to six displayed decimal places,
+\begin{center}
+\begin{tabular}{rr@{\hspace{2em}}rr@{\hspace{2em}}rr}
+\toprule
+$n$&$C/n$&$n$&$C/n$&$n$&$C/n$\\\midrule
+3&0.568611&6&0.654948&9&0.683356\\
+4&0.608550&7&0.668031&10&0.687665\\
+5&0.636024&8&0.677092&11&0.690604\\
+\bottomrule
+\end{tabular}
+\end{center}
+These brackets concern the homogeneous family only. The unrestricted optimum for each of these sizes still requires proof.
+
+\page{14 \quad Cross-checks and sources}
+For an independent expression for $F$ write $A=A(t)$ and
+\[
+ s(t)=\sum_{ij} A_{ij}^2,\qquad
+ g(t)=\tfrac12\log\left(\frac{s(t)+\sqrt{s(t)^2-4(\det A)^2}}{2}\right).
+\]
+This follows from the eigenvalues of $A^T A$. Numerical differentiation provides a comparison to (4) without conditional entropy projections. The accompanying \texttt{direct.py} also compares explicit spin enumeration with the transfer calculation, including nonuniform examples. \texttt{controls.py} checks false or incomplete submissions. See the audit file for additional checks made during development.
+
+The right panel of the opening figure uses the exact fixed-parameter correction in Section 11 divided by $n\rho_*^n/(1+\rho_*^n)^2$. The plotted sign crossing concerns that fixed design. The left panel displays only the homogeneous benchmarks and the limiting value.
+
+\subt{Context and scope}
+\begin{enumerate}
+\item P.\ Abiuso, P.\ A.\ Erdman, M.\ Ronen, F.\ No\'e, G.\ Haack and M.\ Perarnau-Llobet, \href{https://arxiv.org/abs/2211.01934v2}{Optimal Thermometers with Spin Networks}. In particular their periodic model in Eq.\ (25), numerical observation of homogeneous optimal parameters and Fig.\ 9 motivate the exact finite-size question.
+\item D.\ Reeb and M.\ M.\ Wolf, \href{https://arxiv.org/abs/1304.0036v3}{Tight bound on relative entropy by entropy difference}, Sections 2.2.1 and 2.2.2 on maximal variance of surprisal and heat capacity at fixed dimension.
+\item J.\ L\'opez Gonz\'alez, M.\ Mehboudi, A.\ Sanpera and M.\ Garc\'ia D\'iaz, \href{https://arxiv.org/abs/2611.18327v1}{Quantum thermometry with $k$-local Hamiltonians}. The restrictions on which subsets of spins can interact are important when drawing conclusions for one-dimensional probes.
+\end{enumerate}
+We have not located a proof or counterexample to the exact finite-ring comparison in these sources. The result proposed in this note uses a classical Gibbs distribution with no transverse terms. No assertion is made here about optimal temperature estimation under a restriction on accessible measurements.
+
+\subt{Credit}
+Xinglang Zhang (Independent Researcher) and Zhiqing Cui (HKUST) contributed equally as proposers, 50\% each, including supervision and computing resources. OpenAI Codex (gpt-6.3-astra high) assisted with research, proofs, computation, verification, graphics and writing.
+\end{document}
